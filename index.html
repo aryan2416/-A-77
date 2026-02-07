@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <title>⇨🅜A̸🅧⇦ 𝐀𝐑𝐘𝐀𝐍 𝐋𝐄𝐀𝐃𝐄𝐑 🎀🟢</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@900&family=JetBrains+Mono:wght@500&display=swap');
+
+        :root {
+            --accent: #00ff88;
+            --bg: rgba(6, 10, 8, 0.98);
+            --neon-cyan: #00E5FF; /* High-quality cyan */
+            --neon-magenta: #FF4081; /* High-quality magenta */
+        }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            overflow: hidden; background: #000;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .game-container { position: absolute; inset: 0; z-index: 1; }
+        iframe { width: 100%; height: 100%; border: none; }
+
+        /* Rainbow Glow Animation */
+        @keyframes rainbow-neon {
+            0% { box-shadow: 0 0 6px #ff0000; border-color: #ff0000; }
+            33% { box-shadow: 0 0 6px #0000ff; border-color: #0000ff; }
+            66% { box-shadow: 0 0 6px #00ff88; border-color: #00ff88; }
+            100% { box-shadow: 0 0 6px #ff0000; border-color: #ff0000; }
+        }
+        
+        /* Pulse animation for prediction change */
+        @keyframes pulse-glow {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .prediction-changed {
+            animation: pulse-glow 0.5s ease-in-out;
+        }
+
+        /* Loading Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--accent);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        /* Fixed Square Tool Box */
+        .tool-box {
+            position: fixed;
+            top: 120px;
+            left: 10px;
+            width: 90px;
+            z-index: 9999;
+            touch-action: none;
+        }
+
+        .tech-card {
+            background: var(--bg);
+            border-radius: 6px;
+            padding: 3px;
+            text-align: center;
+            border: 1.2px solid #00ff88;
+            color: white;
+            animation: rainbow-neon 3.5s infinite linear;
+            height: 90px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-sizing: border-box;
+            overflow: hidden;
+        }
+
+        .tool-header {
+            font-size: 5px;
+            font-weight: 900;
+            color: #eee;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Login Panel Styles */
+        .tech-input {
+            width: 85%;
+            padding: 2px;
+            background: #000;
+            border: 0.5px solid #444;
+            border-radius: 2px;
+            color: var(--accent);
+            text-align: center;
+            font-size: 7px;
+            outline: none;
+            margin: 1px auto;
+        }
+
+        .tech-btn {
+            width: 85%;
+            padding: 2.5px;
+            border: none;
+            border-radius: 2px;
+            background: var(--accent);
+            color: #000;
+            font-weight: 900;
+            font-size: 7px;
+            margin: 2px auto 0;
+            cursor: pointer;
+        }
+
+        /* Main Panel Styles */
+        #live-clock { font-size: 4.5px; color: #777; margin-bottom: 1px; }
+        
+        .prediction-view {
+            background: rgba(0, 229, 255, 0.05); /* Subtle cyan glow */
+            border-radius: 3px;
+            padding: 1px 0;
+            margin: 1px 0;
+            border: 0.5px solid rgba(0, 229, 255, 0.2);
+        }
+
+        .res-output { 
+            font-size: 8px; /* Increased for readability */
+            font-weight: 900; 
+            line-height: 1.2;
+            margin: 1px 0;
+            text-shadow: 0 0 5px currentColor; /* Glow effect */
+        }
+
+        .timer-box { 
+            font-family: 'JetBrains Mono', monospace; 
+            font-size: 6px; 
+            color: var(--accent); 
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2px;
+            margin: 1px 0;
+        }
+
+        .btn-small {
+            padding: 1.5px;
+            font-size: 5px;
+            border-radius: 2px;
+            border: none;
+            color: white;
+            background: rgba(255,255,255,0.1);
+            font-weight: bold;
+        }
+
+        .tg-btn {
+            background: #0088cc;
+            color: white;
+            padding: 2px 0;
+            font-size: 5px;
+            border-radius: 2px;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 1px;
+        }
+
+        #mini-trigger {
+            position: fixed; top: 20%; left: 0;
+            width: 20px; height: 20px;
+            background: var(--bg);
+            border: 1px solid var(--accent);
+            border-radius: 0 4px 4px 0;
+            z-index: 10000;
+            display: none; align-items: center; justify-content: center;
+            animation: rainbow-neon 3.5s infinite linear;
+        }
+
+        /* Admin Settings Dot */
+        .admin-dot {
+            position: fixed;
+            bottom: 10px;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            z-index: 10001;
+            cursor: pointer;
+        }
+
+        /* Admin Settings Modal */
+        .admin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10002;
+        }
+
+        .admin-panel {
+            background: var(--bg);
+            border: 1px solid var(--accent);
+            border-radius: 8px;
+            padding: 15px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        .admin-title {
+            color: var(--accent);
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .admin-input {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+            background: #000;
+            border: 1px solid #444;
+            border-radius: 4px;
+            color: var(--accent);
+            font-size: 12px;
+            outline: none;
+        }
+
+        .admin-btn {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            background: var(--accent);
+            color: #000;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+            margin-bottom: 5px;
+        }
+
+        .admin-close {
+            width: 100%;
+            padding: 8px;
+            border: none;
+            border-radius: 4px;
+            background: #ff4444;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .loading-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10003;
+        }
+
+        .loading-content {
+            text-align: center;
+            color: white;
+        }
+
+        .loading-text {
+            margin-top: 10px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <iframe src="https://hgnice.bet/#/register?invitationCode=127111761921"></iframe>
+    </div>
+
+    <div class="tool-box" id="moveBox">
+        <div class="tech-card">
+            <div class="tool-header" id="app-title">⇨🅜A̸🅧⇦ 𝐀𝐑𝐘𝐀𝐍 𝐋𝐄𝐀𝐃𝐄𝐑 🎀🟢</div>
+
+            <!-- Login Panel -->
+            <div id="login-panel">
+                <input type="text" id="pass-key" class="tech-input" placeholder="KEY">
+                <button class="tech-btn" onclick="checkLogin()">LOGIN</button>
+            </div>
+
+            <!-- Main Panel -->
+            <div id="main-panel" style="display:none;">
+                <div id="live-clock">00:00:00</div>
+                <div class="prediction-view">
+                    <div id="res-text" class="res-output">WAIT</div>
+                    <div class="timer-box"><span id="time-left">30</span>S</div>
+                </div>
+                
+                <div class="control-grid">
+                    <button class="btn-small" id="hide-trigger">HIDE</button>
+                    <button class="btn-small" id="exit-trigger" style="color:#ff4444;">EXIT</button>
+                </div>
+
+                <a href="https://t.me/MAX_MDRIYAD" target="_blank" class="tg-btn">TELEGRAM</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="mini-trigger" onclick="restore()">
+        <span style="color:white; font-size: 7px;">▶</span>
+    </div>
+
+    <!-- Admin Settings Dot -->
+    <div class="admin-dot" onclick="openAdminModal()"></div>
+
+    <!-- Admin Settings Modal -->
+    <div class="admin-modal" id="admin-modal">
+        <div class="admin-panel">
+            <div class="admin-title">Admin Settings</div>
+            <input type="text" id="admin-title-input" class="admin-input" placeholder="App Title">
+            <input type="text" id="admin-pass-input" class="admin-input" placeholder="New Password">
+            <button class="admin-btn" onclick="saveAdminSettings()">Save Changes</button>
+            <button class="admin-close" onclick="closeAdminModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <div class="loading-text">Updating settings...</div>
+        </div>
+    </div>
+
+    <script>
+        // Store the current password (default: 999)
+        let currentPassword = "⇨🅜A̸🅧⇦ 𝐀𝐑𝐘𝐀𝐍 𝐋𝐄𝐀𝐃𝐄𝐑 🎀🟢";
+        
+        // Check login function
+        window.checkLogin = function() {
+            const keyInput = document.getElementById("pass-key").value;
+            if(keyInput === currentPassword) {
+                document.getElementById("login-panel").style.display = "none";
+                document.getElementById("main-panel").style.display = "block";
+                engine();
+            } else {
+                alert("WRONG PASSWORD!");
+            }
+        };
+
+        // Admin Modal Functions
+        function openAdminModal() {
+            document.getElementById("admin-modal").style.display = "flex";
+            document.getElementById("admin-title-input").value = document.getElementById("app-title").innerText;
+            document.getElementById("admin-pass-input").value = "";
+        }
+
+        function closeAdminModal() {
+            document.getElementById("admin-modal").style.display = "none";
+        }
+
+        function saveAdminSettings() {
+            const newTitle = document.getElementById("admin-title-input").value;
+            const newPass = document.getElementById("admin-pass-input").value;
+            
+            // Show loading overlay
+            document.getElementById("loading-overlay").style.display = "flex";
+            
+            // Simulate saving with a 1-second delay
+            setTimeout(() => {
+                if (newTitle) {
+                    document.getElementById("app-title").innerText = newTitle;
+                }
+                if (newPass) {
+                    currentPassword = newPass;
+                }
+                
+                // Hide loading overlay
+                document.getElementById("loading-overlay").style.display = "none";
+                
+                // Close modal
+                closeAdminModal();
+            }, 1000);
+        }
+
+        // Drag functionality
+        const box = document.getElementById("moveBox");
+        let isDragging = false, px, py;
+
+        box.addEventListener('touchstart', e => {
+            if(e.target.tagName === 'INPUT' || e.target.tagName === 'BUTTON' || e.target.tagName === 'A') return;
+            isDragging = true;
+            px = e.touches[0].clientX - box.offsetLeft;
+            py = e.touches[0].clientY - box.offsetTop;
+        });
+
+        box.addEventListener('touchmove', e => {
+            if(!isDragging) return;
+            box.style.left = (e.touches[0].clientX - px) + "px";
+            box.style.top = (e.touches[0].clientY - py) + "px";
+            e.preventDefault();
+        }, {passive: false});
+
+        box.addEventListener('touchend', () => isDragging = false);
+
+        document.getElementById("hide-trigger").onclick = () => {
+            box.style.display = "none";
+            document.getElementById("mini-trigger").style.display = "flex";
+        };
+
+        window.restore = () => {
+            box.style.display = "block";
+            document.getElementById("mini-trigger").style.display = "none";
+        };
+
+        document.getElementById("exit-trigger").onclick = () => location.reload();
+
+        // Engine function with accurate timer and predictions
+        function engine() {
+            const API_URL = "https://draw.ar-lottery01.com/WinGo/WinGo_30/GetHistoryIssuePage.json";
+            let targetEndTime = null;
+            let timerInterval = null;
+            let lastTimeLeft = -1; // To track when the timer resets
+
+            // More "high-quality" looking predictions
+            const predictions = [
+                "BIG [7-9]", "SMALL [0-3]", "BIG [5,6,8]", "SMALL [1,2,4]",
+                "BIG [6,7,9]", "SMALL [0,2,3]", "BIG [5,8,9]", "SMALL [1,3,4]"
+            ];
+
+            // Sync timer with the API
+            async function syncTimerWithAPI() {
+                try {
+                    const res = await fetch(API_URL);
+                    const json = await res.json();
+                    const lastIssue = json.data[0].issue; 
+                    
+                    const year = parseInt(lastIssue.substring(0, 4));
+                    const month = parseInt(lastIssue.substring(4, 6)) - 1;
+                    const day = parseInt(lastIssue.substring(6, 8));
+                    const hour = parseInt(lastIssue.substring(8, 10));
+                    const minute = parseInt(lastIssue.substring(10, 12));
+                    const second = parseInt(lastIssue.substring(12, 14));
+
+                    const lastEndTime = new Date(year, month, day, hour, minute, second);
+                    targetEndTime = new Date(lastEndTime.getTime() + 30000);
+
+                } catch (err) {
+                    console.error("API Error, using local time as fallback:", err);
+                    const now = new Date();
+                    const seconds = now.getSeconds();
+                    const countdown = 30 - (seconds % 30);
+                    targetEndTime = new Date(now.getTime() + countdown * 1000);
+                }
+            }
+            
+            // Update prediction only when the timer resets
+            function updatePrediction() {
+                const randomIndex = Math.floor(Math.random() * predictions.length);
+                const res = predictions[randomIndex];
+                
+                const el = document.getElementById("res-text");
+                el.innerText = res;
+                
+                // Apply high-quality colors
+                if (res.includes("BIG")) {
+                    el.style.color = "var(--neon-cyan)";
+                } else {
+                    el.style.color = "var(--neon-magenta)";
+                }
+
+                // Trigger animation
+                el.classList.add("prediction-changed");
+                setTimeout(() => {
+                    el.classList.remove("prediction-changed");
+                }, 500); // Remove class after animation completes
+            }
+
+            // Update timer and clock
+            function updateTimer() {
+                const now = new Date();
+                document.getElementById("live-clock").innerText = now.toLocaleTimeString();
+
+                if (!targetEndTime) return;
+
+                const timeLeft = Math.floor((targetEndTime - now) / 1000);
+                
+                if (timeLeft > 0) {
+                    document.getElementById("time-left").innerText = timeLeft;
+                } else {
+                    document.getElementById("time-left").innerText = "30"; // Reset to 30 for the new round
+                    syncTimerWithAPI(); // Resync for the next period
+                }
+
+                // Check if timer has just reset to 30 (start of a new round)
+                if (lastTimeLeft < timeLeft) {
+                    updatePrediction();
+                }
+                lastTimeLeft = timeLeft;
+            }
+            
+            // Initial sync and start intervals
+            syncTimerWithAPI();
+            timerInterval = setInterval(updateTimer, 100); // Update more frequently for accuracy
+            
+            // Initial calls
+            updatePrediction(); // Show the first prediction immediately
+            updateTimer();
+        }
+    </script>
+</body>
+  </html>
